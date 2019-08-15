@@ -142,3 +142,30 @@ simply run `vagrant up`.
 ```
 vagrant ssh
 ```
+** 注意上面的这些操作，都需要在第一步ini的文件夹下进行，否则无进行 **
+
+也可以指定某个虚拟机的id进行操作，怎么知道id呢。可以查看全局的status
+
+```
+$ vagrant global-status
+id       name    provider   state   directory
+------------------------------------------------------------------------
+62f16e3  default virtualbox running D:/laravel
+
+The above shows information about all known Vagrant environments
+on this machine. This data is cached and may not be completely
+up-to-date (use "vagrant global-status --prune" to prune invalid
+entries). To interact with any of the machines, you can go to that
+directory and run Vagrant, or you can use the ID directly with
+Vagrant commands from any directory. For example:
+"vagrant destroy 1a2b3c4d"
+```
+然后就可以在任意目录下指定id进行对虚拟机的操作如：
+
+* vagrant status 62f16e3     #查看状态
+* vagrant ssh 62f16e3        #ssh登录
+* vagrant suspend            #挂起启动的虚拟机
+* vagrant reload 62f16e3     #重启虚拟机
+* vagrant halt 62f16e3       #关闭虚拟机
+* vagrant destroy 62f16e3    #销毁当前虚拟机
+
