@@ -16,11 +16,11 @@ Check your Homestead.yaml (or Homestead.json) file, the path to your private key
 ```
 # Homestead.yaml 
 authorize: ~/.ssh/id_rsa.pub
-``
+```
 
 * 解决办法 git-bash中执行ssh-keygen
 ```
 ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
 ```
 
-再执行`$ vagrant up` 
+再执行`$ vagrant up` 可正常启动
