@@ -17,5 +17,10 @@ VirtualBox的玩法，不再是创建个新虚拟机就一直用到死，而是�
 
 而VirtualBox及初始镜像系统只是做一件事，就是运行提供环境，而Vagrant则做系统环境的配置信息管理者。通过与宿主目录映射，可实现数据及运行程序或配置文件与虚拟机彻底分离。
 
-## Vagrant安装
-### 1)安装
+## Win下 Vagrant安装
+### 1)安装VirtualBox 
+下载地址 https://www.virtualbox.org/wiki/Downloads
+
+### 2)安装 Vagrant
+下载地址 https://www.vagrantup.com/downloads.html
+
