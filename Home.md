@@ -109,6 +109,32 @@ $ vagrant up
 浏览器中输入`http://homestead.test` 显示php服务器信息，环境搭建成功。
 
 ### step.7 下载安装laravel框架
+方法一：直接通过`git clone https://github.com/laravel/laravel.git` 把项目放到`~/code`中，注意需要去外git下来的外面的文件夹。目录结构要与Homestead.yaml中的一致
+
+方法二：通过composer 创建
+```
+$ cd ~/code
+$ composer create-project --prefer-dist laravel/laravel  mylaravel
+```
+指定版本的，则
+```
+$ cd ~/code
+$ composer create-project laravel/laravel  invate  --prefer-dist "5.5.*"
+```
+
+> --prefer-dist 与 --prefer-source的区别
+>
+>--prefer-dist 会从github 上下载.zip压缩包，并缓存到本地。下次再安装就会从本地加载，大大加速安装速度。但她没有保留 .git文件夹,没有版本信息。适合基于这个package进行开发。
+>
+>--prefer-source 会从github 上clone 源代码，不会在本地缓存。但她保留了.git文件夹，从而可以实现版本控制。适合用于修改源代码。
+>
+
+### step.8 测下框架
+输入homestead.test，无限报错，laravel框架的依赖还需要安装
+```
+$ cd ~/code
+$ composer install
+```
 
 # 使用Homestead的坑
 从git 下载好Homestead后`git clone https://github.com/laravel/homestead.git ~/Homestead`
