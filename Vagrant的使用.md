@@ -24,3 +24,121 @@ VirtualBox的玩法，不再是创建个新虚拟机就一直用到死，而是�
 ### 2)安装 Vagrant
 下载地址 https://www.vagrantup.com/downloads.html
 
+傻瓜式安装，安装完后，测试一下是否安装成功
+
+```
+$ vagrant -v
+Vagrant 2.2.5
+```
+
+### 3) 添加/安装一个Vagrant Box (以laravel/homestead为例)
+命令自动添加Box
+```
+vagrant box add laravel/homestead
+```
+需经过漫长的等待。 需要手动添加则如下方法
+
+1） 手动下载[laravel/homestead](https://vagrantcloud.com/laravel/boxes/homestead/versions/6.3.0/providers/virtualbox.box)
+
+2) 手动添加vagrant box
+```
+vagrant box add laravel/homestead D:/Downloads/virtualbox.box
+```
+
+查看一下当前所有的Vagrant Box 
+```
+$vagrant box list
+laravel/homestead (virtualbox, 8.0.1)
+```
+### 4) 初始化虚拟机 laravel/homestead
+进入一个空的文件夹，然后`$ vagrant ini [box-name]`，如下
+```
+$ vagrant ini laravel/homestead  
+A `Vagrantfile` has been placed in this directory. You are now
+ready to `vagrant up` your first virtual environment! Please read
+the comments in the Vagrantfile as well as documentation on
+`vagrantup.com` for more information on using Vagrant.
+
+```
+### 5） 启动虚拟机
+```
+$ vagrant up
+Bringing machine 'default' up with 'virtualbox' provider...
+==> default: Importing base box 'laravel/homestead'...
+==> default: Matching MAC address for NAT networking...
+==> default: Checking if box 'laravel/homestead' version '8.0.1' is up to date...
+==> default: Setting the name of the VM: laravel_default_1565837259648_23128
+Vagrant is currently configured to create VirtualBox synced folders with
+the `SharedFoldersEnableSymlinksCreate` option enabled. If the Vagrant
+guest is not trusted, you may want to disable this option. For more
+information on this option, please refer to the VirtualBox manual:
+
+  https://www.virtualbox.org/manual/ch04.html#sharedfolders
+
+This option can be disabled globally with an environment variable:
+
+  VAGRANT_DISABLE_VBOXSYMLINKCREATE=1
+
+or on a per folder basis within the Vagrantfile:
+
+  config.vm.synced_folder '/host/path', '/guest/path', SharedFoldersEnableSymlinksCreate: false
+==> default: Vagrant has detected a configuration issue which exposes a
+==> default: vulnerability with the installed version of VirtualBox. The
+==> default: current guest is configured to use an E1000 NIC type for a
+==> default: network adapter which is vulnerable in this version of VirtualBox.
+==> default: Ensure the guest is trusted to use this configuration or update
+==> default: the NIC type using one of the methods below:
+==> default:
+==> default:   https://www.vagrantup.com/docs/virtualbox/configuration.html#default-nic-type
+==> default:   https://www.vagrantup.com/docs/virtualbox/networking.html#virtualbox-nic-type
+==> default: Clearing any previously set network interfaces...
+==> default: Preparing network interfaces based on configuration...
+    default: Adapter 1: nat
+==> default: Forwarding ports...
+    default: 22 (guest) => 2222 (host) (adapter 1)
+==> default: Booting VM...
+==> default: Waiting for machine to boot. This may take a few minutes...
+    default: SSH address: 127.0.0.1:2222
+    default: SSH username: vagrant
+    default: SSH auth method: private key
+    default: Warning: Connection aborted. Retrying...
+    default: Warning: Connection reset. Retrying...
+    default:
+    default: Vagrant insecure key detected. Vagrant will automatically replace
+    default: this with a newly generated keypair for better security.
+    default:
+    default: Inserting generated public key within guest...
+    default: Removing insecure key from the guest if it's present...
+    default: Key inserted! Disconnecting and reconnecting using new SSH key...
+==> default: Machine booted and ready!
+==> default: Checking for guest additions in VM...
+    default: The guest additions on this VM do not match the installed version of
+    default: VirtualBox! In most cases this is fine, but in rare cases it can
+    default: prevent things such as shared folders from working properly. If you see
+    default: shared folder errors, please make sure the guest additions within the
+    default: virtual machine match the version of VirtualBox you have installed on
+    default: your host and reload your VM.
+    default:
+    default: Guest Additions Version: 6.0.0 r127566
+    default: VirtualBox Version: 5.2
+==> default: Mounting shared folders...
+    default: /vagrant => D:/laravel
+```
+
+### 6) 查看虚拟机状态
+```
+$ vagrant status
+Current machine states:
+
+default                   running (virtualbox)
+
+The VM is running. To stop this VM, you can run `vagrant halt` to
+shut it down forcefully, or you can run `vagrant suspend` to simply
+suspend the virtual machine. In either case, to restart it again,
+simply run `vagrant up`.
+```
+
+### 7) ssh登录虚拟机
+```
+vagrant ssh
+```
