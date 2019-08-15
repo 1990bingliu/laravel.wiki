@@ -169,3 +169,22 @@ Vagrant commands from any directory. For example:
 * vagrant halt 62f16e3       #关闭虚拟机
 * vagrant destroy 62f16e3    #销毁当前虚拟机
 
+### 8) 实现端口地址映射
+* 第一种方法：直接在VirtualBox软件中，找到那个正常运行虚拟机，选择设置> 网络 > 高级 > 端口转发
+```
+主机端口：   宿主机的端口号
+子系统端口： 虚拟主机的端口号
+
+设置好后，当在访问主机的端口号时，会转发到子系统的端口号。
+注意：端口如果在1024以下的转发，会出问题（如，不能使用443转到子系统作为https转发）
+```
+设置好后，执行`vagrant up [id]`，注意，不是`vagrant reload` reload会重置所有的设置，所以这种方法有bug
+
+* 第二种方法：通过vagrantfile文件进行配置，永久有效
+```
+config.vm.network :forwarded_port, guest: 80, host: 8881
+config.vm.network :forwarded_port, guest: 82, host: 8882
+```
+重启虚拟机`vagrant reload [id]` 就可得到宿主机的8881 -> 虚拟机的80 ，8882 -> 82
+
+
