@@ -188,7 +188,10 @@ config.vm.network :forwarded_port, guest: 82, host: 8882
 重启虚拟机`vagrant reload [id]` 就可得到宿主机的8881 -> 虚拟机的80 ，8882 -> 82
 
 ### 9) 打包分发
-当里面部署了专属自己的环境后，这时可以打包虚拟机。`$vagrant package [--output new_box_name]`
+当里面部署了专属自己的环境后，这时可以打包虚拟机。需要关闭虚拟机后方可打包`$ vagrant halt [id]`
+
+`$vagrant package [id|name] [--output new_box_name] [--vagrantfile Vagrantfile]`
+
 默认名为package.box，使用`--ouput`参数 可指定输出名
 
 ## Vagrant常用命令如下
