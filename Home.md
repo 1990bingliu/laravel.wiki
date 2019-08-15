@@ -4,6 +4,10 @@
 * 端口转发，使访问宿主机端口或ip或域名，可直接转发到虚拟机中相应的ip地址。
 * 目录映射，使虚拟机的目录与宿主机目录对应，可解决代码或数据存在宿主机上，方便修改。而运行代码时，虚拟机却可以直接读取宿主机上的代码或数据。
 
+## 搭建过程
+
+
+
 # 使用Homestead的坑
 从git 下载好Homestead后`git clone https://github.com/laravel/homestead.git ~/Homestead`
 
