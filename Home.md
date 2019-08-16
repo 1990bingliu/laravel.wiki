@@ -187,3 +187,9 @@ ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
 ## 坑2-通过composer安装
 1、composer安装特别慢，需要把composer的国外源该为国内源
 2、php需要7.1.3以上方可安装使用
+
+## 坑3 修改过Homestead.yaml文件后，需要如下操作
+```
+$ vagrant provision
+$ vagrant reload
+```
