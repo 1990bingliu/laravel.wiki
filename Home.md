@@ -160,7 +160,7 @@ $ composer install
 > 
 
 # 使用Homestead的坑
-## 坑1
+## 坑1 启动不了
 从git 下载好Homestead后`git clone https://github.com/laravel/homestead.git ~/Homestead`
 
 版本已切换为最新的稳定版本 `git checkout v9.0.7`
