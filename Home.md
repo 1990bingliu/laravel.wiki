@@ -109,9 +109,9 @@ $ vagrant up
 浏览器中输入`http://homestead.test` 显示php服务器信息，环境搭建成功。
 
 ### step.7 下载安装laravel框架
-方法一：直接通过`git clone https://github.com/laravel/laravel.git` 把项目放到`~/code`中，注意需要去外git下来的外面的文件夹。目录结构要与Homestead.yaml中的一致
+* 方法一：直接通过`git clone https://github.com/laravel/laravel.git` 把项目放到`~/code`中，注意需要去外git下来的外面的文件夹。目录结构要与Homestead.yaml中的一致； 注意，需要使用`composer install`把依赖安装了。
 
-方法二：通过composer 创建
+* 方法二：通过composer 创建
 ```
 $ cd ~/code
 $ composer create-project --prefer-dist laravel/laravel  mylaravel
@@ -129,8 +129,26 @@ $ composer create-project laravel/laravel  invate  --prefer-dist "5.5.*"
 >--prefer-source 会从github 上clone 源代码，不会在本地缓存。但她保留了.git文件夹，从而可以实现版本控制。适合用于修改源代码。
 >
 
+* 方法三：通过 laravel 的安装器安装，这种方式安装后，会所有依赖都一起安装了很方便
+```
+$ composer global require laravel/installer
+```
+
+注意，需要添加环境变量，默认是会自动添加的
+```
+macOS: $HOME/.composer/vendor/bin
+GNU / Linux 发行版: $HOME/.config/composer/vendor/bin
+Windows: %USERPROFILE%\AppData\Roaming\Composer\vendor\bin
+```
+
+使用laravel 的安装器创建项目
+```
+$ laravel new blog
+```
+
+
 ### step.8 测下框架
-输入homestead.test，无限报错，laravel框架的依赖还需要安装
+输入homestead.test，无限报错（我是使用git clone下来的，laravel依赖还没安装），laravel框架的依赖还需要安装
 ```
 $ cd ~/code
 $ composer install
@@ -142,6 +160,7 @@ $ composer install
 > 
 
 # 使用Homestead的坑
+## 坑1
 从git 下载好Homestead后`git clone https://github.com/laravel/homestead.git ~/Homestead`
 
 版本已切换为最新的稳定版本 `git checkout v9.0.7`
@@ -164,3 +183,7 @@ ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
 ```
 
 再执行`$ vagrant up` 可正常启动
+
+## 坑2-通过composer安装
+1、composer安装特别慢，需要把composer的国外源该为国内源
+2、php需要7.1.3以上方可安装使用
