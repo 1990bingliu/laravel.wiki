@@ -136,6 +136,11 @@ $ cd ~/code
 $ composer install
 ```
 
+> 注意
+>
+> 修改了Homestead.yaml后，需要使用`vagrant provision` 重新加载配置。直接使用`vagrant loard`是没有效的
+> 
+
 # 使用Homestead的坑
 从git 下载好Homestead后`git clone https://github.com/laravel/homestead.git ~/Homestead`
 
